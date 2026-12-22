@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" fill="none">
+<defs><linearGradient id="shield" x1="180" y1="65" x2="342" y2="250"><stop stop-color="#67F4F4"/><stop offset=".48" stop-color="#398BFF"/><stop offset="1" stop-color="#8065F7"/></linearGradient><linearGradient id="glass" x1="130" y1="65" x2="395" y2="254"><stop stop-color="#183B55"/><stop offset="1" stop-color="#171A3C"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="15"/></filter></defs>
+<ellipse cx="260" cy="258" rx="165" ry="22" fill="#24D5E7" fill-opacity=".12" filter="url(#blur)"/>
+<path d="M260 31 384 78v81c0 67-49 105-124 128-75-23-124-61-124-128V78l124-47Z" fill="url(#glass)" stroke="url(#shield)" stroke-width="2"/>
+<path d="M260 54 360 92v67c0 52-37 83-100 105-63-22-100-53-100-105V92l100-38Z" stroke="#8FFBFF" stroke-opacity=".35"/>
+<path d="M260 91 314 111v42c0 32-19 54-54 69-35-15-54-37-54-69v-42l54-20Z" fill="url(#shield)" fill-opacity=".18" stroke="#B8FFFF" stroke-width="1.6"/>
+<path d="m234 155 18 18 36-42" stroke="#D9FFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#7DE8F2" stroke-opacity=".65"><path d="M78 103h56l25 25m283-52h-53l-20 23M86 215h69l23-19m256 27h-59l-24-23"/></g>
+<g fill="#89F4FB"><circle cx="78" cy="103" r="4"/><circle cx="442" cy="76" r="4"/><circle cx="86" cy="215" r="4"/><circle cx="434" cy="223" r="4"/></g>
+<g fill="#E7F8FF" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2"><text x="26" y="88">PROMPT GATE</text><text x="383" y="58">POLICY</text><text x="30" y="238">DLP LAYER</text><text x="391" y="252">SAFE OUTPUT</text></g>
+<path d="M185 269h150" stroke="#61E5EF" stroke-opacity=".5"/><circle cx="260" cy="269" r="3" fill="#A5FAFF"/>
+</svg>
