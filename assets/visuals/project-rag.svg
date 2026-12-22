@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" fill="none">
+<defs><linearGradient id="c" x1="170" y1="55" x2="365" y2="254"><stop stop-color="#65EAF2"/><stop offset=".5" stop-color="#638DFF"/><stop offset="1" stop-color="#A477FF"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<ellipse cx="260" cy="256" rx="162" ry="18" fill="#7F75FF" fill-opacity=".16" filter="url(#glow)"/>
+<g stroke="#70E5F0" stroke-opacity=".6" stroke-width="1.5"><path d="m125 100 84 39 48-69 93 42 48-48M125 100l-15 106 115 27 32-63 93 55 48-119M209 139l16 94m32-163 0 100m93-58-7 97"/></g>
+<g fill="#12233D" stroke="url(#c)" stroke-width="2"><path d="m125 69 36 19v44l-36 20-36-20V88l36-19Z"/><path d="m350 45 34 18v42l-34 19-34-19V63l34-18Z"/><path d="m110 181 36 19v42l-36 19-36-19v-42l36-19Z"/><path d="m395 177 35 19v43l-35 19-35-19v-43l35-19Z"/></g>
+<g fill="#A9F8FF"><circle cx="125" cy="109" r="7"/><circle cx="350" cy="84" r="7"/><circle cx="110" cy="222" r="7"/><circle cx="395" cy="218" r="7"/></g>
+<path d="m260 85 63 36v73l-63 36-63-36v-73l63-36Z" fill="#152748" stroke="url(#c)" stroke-width="2.5"/>
+<path d="m260 85 63 36-63 36-63-36 63-36Z" fill="#2D6D8E" fill-opacity=".58" stroke="#A1F9FF" stroke-opacity=".8"/>
+<path d="M197 121v73l63 36v-73l-63-36Z" fill="#173C5A" stroke="#67DCEB" stroke-opacity=".7"/>
+<path d="m323 121-63 36v73l63-36v-73Z" fill="#2C2863" stroke="#A18AFF" stroke-opacity=".7"/>
+<circle cx="260" cy="157" r="20" fill="#0B182C" stroke="#9AF8FF" stroke-width="1.5"/><path d="M250 157h20m-10-10v20" stroke="#A4FAFF" stroke-width="2" stroke-linecap="round"/>
+<g fill="#E7F8FF" font-family="ui-monospace,monospace" font-size="10" letter-spacing="1.5"><text x="83" y="53">DOCS</text><text x="327" y="28">VECTOR DB</text><text x="65" y="280">RETRIEVAL</text><text x="364" y="280">RESPONSE</text></g>
+</svg>
