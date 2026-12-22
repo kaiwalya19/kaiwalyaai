@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" fill="none">
+<defs><linearGradient id="d" x1="100" y1="60" x2="420" y2="250"><stop stop-color="#52E3ED"/><stop offset=".52" stop-color="#4B91FF"/><stop offset="1" stop-color="#A176FF"/></linearGradient><filter id="light"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<ellipse cx="260" cy="248" rx="178" ry="21" fill="#31D9E8" fill-opacity=".15" filter="url(#light)"/>
+<path d="M82 126h70l28-42h62m114 0h-65l-25 42m-184 0v78h65l38-38h43m134-40h70v78h-75l-36-38h-40" stroke="#67E6EF" stroke-opacity=".5" stroke-width="2"/>
+<g><path d="m260 39 73 42v83l-73 42-73-42V81l73-42Z" fill="#182A4B" stroke="url(#d)" stroke-width="2"/><path d="m260 39 73 42-73 42-73-42 73-42Z" fill="#2D6D85" fill-opacity=".6"/><path d="M187 81v83l73 42v-83l-73-42Z" fill="#173B59"/><path d="m333 81-73 42v83l73-42V81Z" fill="#252754"/><path d="M230 103h60v34h-60z" rx="4" fill="#0B182C" stroke="#A6F8FF"/><path d="M240 114h40m-40 10h25" stroke="#A6F8FF" stroke-width="2" stroke-linecap="round"/></g>
+<g fill="#10223A" stroke="url(#d)" stroke-width="1.5"><rect x="45" y="100" width="80" height="54" rx="7"/><rect x="395" y="100" width="80" height="54" rx="7"/><rect x="45" y="190" width="80" height="54" rx="7"/><rect x="395" y="190" width="80" height="54" rx="7"/></g>
+<g stroke="#8FF4FB" stroke-width="2" stroke-linecap="round"><path d="M62 118h45m-45 10h31m-31 10h39M412 118h45m-45 10h31m-31 10h39M62 208h45m-45 10h31m-31 10h39M412 208h45m-45 10h31m-31 10h39"/></g>
+<g fill="#ECFAFF" font-family="ui-monospace,monospace" font-size="10" letter-spacing="1.5"><text x="49" y="82">PAYMENTS</text><text x="398" y="82">API GATEWAY</text><text x="42" y="270">CORE BANKING</text><text x="390" y="270">INTEGRATION</text></g>
+<g fill="#A7F8FF"><circle cx="152" cy="126" r="4"/><circle cx="368" cy="126" r="4"/><circle cx="152" cy="217" r="4"/><circle cx="368" cy="217" r="4"/></g>
+</svg>
