@@ -20,10 +20,18 @@ const projectGrid = $('#project-grid');
 if (projectGrid) {
   projectGrid.innerHTML = (data.projects || []).map(item => `
     <article class="project-card">
-      <div class="project-top"><span>${safe(item.number)} / ${safe(item.type)}</span><span class="project-arrow">↗</span></div>
-      <div class="project-graphic"><div class="graphic-ring"></div><div class="graphic-core">${safe(item.number)}</div></div>
-      <h3>${safe(item.title)}</h3><p>${safe(item.description)}</p>
-      <div class="chips">${(item.stack || []).map(tag => `<span>${safe(tag)}</span>`).join('')}</div>
+      <div class="project-visual-frame">
+        <div class="project-visual-meta"><span>TECHNICAL SNAPSHOT</span><span>NO. ${safe(item.number)}</span></div>
+        <img class="project-visual" src="${safe(item.visual || 'assets/visuals/hero-system.svg')}" alt="${safe(item.visualAlt || item.title)}" loading="lazy" decoding="async">
+        <span class="visual-cross visual-cross-one" aria-hidden="true">+</span>
+        <span class="visual-cross visual-cross-two" aria-hidden="true">✳</span>
+      </div>
+      <div class="project-content">
+        <div class="project-top"><span>${safe(item.number)} / ${safe(item.type)}</span><span class="project-arrow">↗</span></div>
+        <h3>${safe(item.title)}</h3>
+        <p>${safe(item.description)}</p>
+        <div class="chips">${(item.stack || []).map(tag => `<span>${safe(tag)}</span>`).join('')}</div>
+      </div>
     </article>`).join('');
 }
 
@@ -37,7 +45,7 @@ if (appGrid) {
 }
 
 // Only populate a data-driven materials list when entries are supplied.
-// This leaves hand-authored resume, award and education sections untouched.
+// This leaves the hand-authored career, award and education sections untouched.
 const materialList = $('#material-list');
 if (materialList && (data.materials || []).length) {
   materialList.innerHTML = data.materials.map(item => `
@@ -72,8 +80,14 @@ if (year) year.textContent = new Date().getFullYear();
 const menu = $('#menu');
 const nav = $('#nav');
 if (menu && nav) {
-  menu.addEventListener('click', () => nav.classList.toggle('open'));
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
+  menu.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(isOpen));
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  }));
 }
 
 window.addEventListener('scroll', () => {
@@ -81,7 +95,7 @@ window.addEventListener('scroll', () => {
   if (!progress) return;
   const maxScroll = document.documentElement.scrollHeight - innerHeight;
   progress.style.width = (maxScroll > 0 ? scrollY / maxScroll * 100 : 0) + '%';
-});
+}, { passive: true });
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -93,5 +107,39 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.section, .quote-band').forEach(section => {
     section.classList.add('reveal');
     observer.observe(section);
+  });
+}
+
+// Subtle pointer-driven depth on desktop; touch and reduced-motion users get a static scene.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const heroArt = $('.hero-art');
+if (heroArt && finePointer && !reduceMotion) {
+  heroArt.addEventListener('pointermove', event => {
+    const rect = heroArt.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    heroArt.style.setProperty('--pointer-x', (x * 7).toFixed(2) + 'deg');
+    heroArt.style.setProperty('--pointer-y', (y * -7).toFixed(2) + 'deg');
+  });
+  heroArt.addEventListener('pointerleave', () => {
+    heroArt.style.setProperty('--pointer-x', '0deg');
+    heroArt.style.setProperty('--pointer-y', '0deg');
+  });
+}
+
+if (projectGrid && finePointer && !reduceMotion) {
+  projectGrid.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--tilt-y', (x * 4.5).toFixed(2) + 'deg');
+      card.style.setProperty('--tilt-x', (y * -4.5).toFixed(2) + 'deg');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    });
   });
 }
