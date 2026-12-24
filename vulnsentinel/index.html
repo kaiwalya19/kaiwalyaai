@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="VulnSentinel — an explainable vulnerability exposure and remediation workflow prototype by Kaiwalya Kshirsagar.">
+  <link rel="canonical" href="https://kaiwalyaai.com/vulnsentinel/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <title>VulnSentinel | Kaiwalya AI</title>
+  <style>
+    .vs-hero{min-height:530px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding-top:70px;padding-bottom:75px}
+    .vs-hero h1{font-size:clamp(48px,7vw,82px)}
+    .vs-copy{max-width:560px;color:#aab8cc;font-size:16px;line-height:1.85}
+    .vs-art{border:1px solid var(--line);background:radial-gradient(circle at 50% 44%,#18384e 0,#0d1424 38%,#0a1020 75%);min-height:360px;display:grid;place-items:center;position:relative;overflow:hidden}
+    .vs-art:before,.vs-art:after{content:"";position:absolute;border:1px solid #45d9ee55;border-radius:50%;width:300px;height:130px;transform:rotate(-28deg)}
+    .vs-art:after{width:250px;height:250px;border-color:#9a67ff50;transform:rotate(36deg) scaleX(.7)}
+    .vs-core{z-index:1;width:150px;height:150px;border:1px solid #65d6ca;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1e3852,#0a1322 70%);box-shadow:0 0 60px #25ddea28;color:#e8fbff;font-size:42px;font-weight:800}
+    .vs-core span{color:var(--cyan)}
+    .vs-tag{position:absolute;z-index:2;font:9px 'DM Mono',monospace;letter-spacing:.14em;color:#a8bad1}
+    .vs-tag.top{top:25px;left:25px}.vs-tag.bottom{bottom:25px;right:25px}
+    .vs-sections{padding:30px 0 70px}
+    .vs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .vs-card{padding:23px;border:1px solid var(--line);background:linear-gradient(145deg,#101a2b,#0b1220);min-height:190px}
+    .vs-card small{font:10px 'DM Mono',monospace;color:var(--cyan);letter-spacing:.14em}
+    .vs-card h3{font-size:17px;margin:14px 0 8px}.vs-card p{color:#aab8cc;font-size:13px;line-height:1.75;margin:0}
+    .vs-flow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+    .vs-panel{border:1px solid var(--line);padding:25px;background:#0c1423}
+    .vs-panel h3{margin-top:0}.vs-panel p,.vs-panel li{color:#aab8cc;font-size:13px;line-height:1.8}
+    .vs-panel ul{padding-left:18px}.vs-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .vs-note{font-size:12px;color:#8799b2;border-left:2px solid var(--cyan);padding:12px 15px;margin-top:28px;background:#0b1522}
+    @media(max-width:800px){.vs-hero{grid-template-columns:1fr;padding-top:45px}.vs-art{min-height:300px}.vs-grid{grid-template-columns:1fr 1fr}.vs-flow{grid-template-columns:1fr}}
+    @media(max-width:520px){.vs-grid{grid-template-columns:1fr}.vs-art{min-height:260px}}
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Kaiwalya Kshirsagar home"><img src="/assets/mark.svg" alt=""><span>KAIWALYA<span class="accent">AI</span></span></a>
+    <nav aria-label="Primary navigation"><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></nav>
+    <a class="nav-cta" href="https://github.com/kaiwalya19/VulnSentinel" target="_blank" rel="noreferrer">Source code <span>↗</span></a>
+  </header>
+  <main>
+    <section class="wrap vs-hero">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> SECURITY ENGINEERING · VULNERABILITY OPERATIONS</div>
+        <h1>Make exposure<br><span class="gradient-text">easier to act on.</span></h1>
+        <p class="vs-copy">VulnSentinel is a vulnerability exposure and remediation workflow prototype. It brings asset context, CVE findings, lifecycle dates, and explainable prioritization together in one place.</p>
+        <div class="hero-actions vs-links">
+          <a class="button primary" href="https://vulnsentinel.kaiwalyaai.com">Open VulnSentinel <span>↗</span></a>
+          <a class="button ghost" href="https://github.com/kaiwalya19/VulnSentinel" target="_blank" rel="noreferrer">Explore the repository <span>↗</span></a>
+        </div>
+        <div class="hero-meta"><span>FASTAPI</span><i></i><span>POSTGRESQL</span><i></i><span>DOCKER</span></div>
+      </div>
+      <div class="vs-art" role="img" aria-label="Vulnerability exposure and remediation system illustration">
+        <span class="vs-tag top">ASSET CONTEXT → EXPOSURE</span>
+        <div class="vs-core">V<span>.</span></div>
+        <span class="vs-tag bottom">DETECT · PRIORITIZE · REMEDIATE</span>
+      </div>
+    </section>
+    <section class="wrap vs-sections">
+      <div class="section-head"><div><div class="eyebrow">01 / PRODUCT WORKFLOW</div><h2>From inventory to <span class="gradient-text">remediation.</span></h2></div><p class="section-note">A practical workflow with each step visible and explainable.</p></div>
+      <div class="vs-grid">
+        <article class="vs-card"><small>01 · ASSETS</small><h3>Build asset context</h3><p>Track hostname, owner, business unit, environment, criticality, operating system, and internet exposure.</p></article>
+        <article class="vs-card"><small>02 · FINDINGS</small><h3>Record vulnerability lifecycle</h3><p>Associate CVEs with assets and capture opened, detected, remediated, and fixed dates.</p></article>
+        <article class="vs-card"><small>03 · INTELLIGENCE</small><h3>Enrich from public sources</h3><p>On-demand lookups query NIST NVD, CISA KEV, and FIRST EPSS independently, with source status and links.</p></article>
+        <article class="vs-card"><small>04 · IMPORTS</small><h3>Bring your data</h3><p>Manually enter records or import CSV and JSON files with custom column mapping.</p></article>
+        <article class="vs-card"><small>05 · PRIORITY</small><h3>See why work is prioritized</h3><p>Priority combines CVSS, asset criticality, internet exposure, and known-exploited status. It is a workflow aid, not a breach probability.</p></article>
+        <article class="vs-card"><small>06 · DASHBOARD</small><h3>Review the portfolio</h3><p>Use summary cards, charts, filters, and cursor-based pages to explore assets and findings.</p></article>
+      </div>
+      <div class="vs-flow">
+        <section class="vs-panel"><h3>Technology and design</h3><ul><li>FastAPI API with typed request and response models</li><li>PostgreSQL persistence and Alembic migrations</li><li>Docker Compose local deployment</li><li>Cursor pagination and batched CSV/JSON imports</li><li>NVD, CISA KEV, and FIRST EPSS enrichment</li></ul></section>
+        <section class="vs-panel"><h3>Demo availability</h3><p>The live app runs on a home PC and is available only while that PC and Docker Desktop are online. The launch button opens the app host, which is protected by a shared password at the reverse proxy.</p><p>This is a portfolio prototype. It does not yet provide application accounts, role-based access, or MFA. Do not enter sensitive production inventory data.</p></section>
+      </div>
+      <div class="vs-note">VulnSentinel is a personal portfolio project. Public-source enrichment is on demand; feed errors and missing CVE records are reported per provider.</div>
+    </section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="/"><img src="/assets/mark.svg" alt=""><span>KAIWALYA<span class="accent">AI</span></span></a><a href="https://github.com/kaiwalya19/VulnSentinel" target="_blank" rel="noreferrer">VulnSentinel source <span>↗</span></a><a href="/#contact">Contact <span>↗</span></a></footer>
+</body>
+</html>
